@@ -1,5 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 first:
-  body: "This is a sample transcript body."
+  body: |
+    Mike (Interviewer): Hi Alex, thanks for joining us today. Can you tell me about a recent project where you took something from idea all the way through to shipping?
+    Alex (Candidate): Sure! At my last company I owned the full lifecycle of our payments integration — I wrote the spec, worked with design on the acceptance criteria, coordinated with the engineering team throughout the build, and then monitored adoption post-launch. We saw a 15% uplift in checkout completion within the first month.
+    Mike (Interviewer): Great. How do you decide what to work on next? What goes on your roadmap?
+    Alex (Candidate): Honestly, I lean heavily on commercial modelling. I build a simple revenue-impact model for each candidate feature — it forces you to be honest about assumptions and stops the roadmap becoming a wish list. If I can't show a plausible path to revenue or cost saving, it probably shouldn't be at the top.
+    Mike (Interviewer): Have you ever had to say no to a feature that stakeholders really wanted?
+    Alex (Candidate): Yes. We had strong internal pressure to add a bulk-import tool. The stakeholders felt it was a quick win, but when I modelled it out the addressable market was tiny — fewer than 5% of customers would use it. I pushed back and we deprioritised it in favour of improving the core flow.
+    Mike (Interviewer): What about understanding how existing features are performing — how do you approach that?
+    Alex (Candidate): I run regular adoption reviews. I look at funnel drop-off, support ticket themes, and NPS comments. To be honest I haven't always done the revenue analysis as rigorously as I'd like — that's an area I'm actively working on improving.
   interview: first

@@ -1,5 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 delivery:
-  description: Own end-to-end delivery for Marketplace features
+  description: "Own end-to-end delivery for Marketplace features: discovery, spec, build, ship, and iterate (creating clear specs and acceptance criteria that engineering can move on confidently)"
+  role: engineering_role
+
+analysis:
+  description: "Analyse existing Marketplace features and find opportunities to improve adoption and revenue"
+  role: engineering_role
+
+commercial:
+  description: "Use commercial modelling as the primary evidence in roadmap prioritisation (not gut feel, not a feature wish list)"
   role: engineering_role

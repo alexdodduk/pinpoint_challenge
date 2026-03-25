@@ -3,21 +3,15 @@ module Transcripts
     before_action :set_transcript
 
     def create
-      result = @transcript.analyse
-
-      if result[:success]
-        redirect_to role_interview_path(@transcript.interview.role, @transcript.interview),
-                    notice: "Analysis complete — #{result[:count]} skill mention(s) found."
-      else
-        redirect_to role_interview_path(@transcript.interview.role, @transcript.interview),
-                    alert: "Analysis failed: #{result[:error]}"
+      TranscriptAnalysisJob.perform_later(@transcript.id)
+      respond_to do |format|
+        format.turbo_stream
       end
     end
 
     private
-
-    def set_transcript
-      @transcript = Transcript.find(params[:transcript_id])
-    end
+      def set_transcript
+        @transcript = Transcript.find(params[:transcript_id])
+      end
   end
 end

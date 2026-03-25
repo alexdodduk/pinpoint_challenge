@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "mentions_#{@transcript.id}" do %>
+  <%= render "roles/interviews/mentions_loading", transcript: @transcript %>
+<% end %>
