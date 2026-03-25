@@ -1,0 +1,8 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+first:
+  skill: delivery
+  transcript: first
+  sentiment: positive
+  excerpt: "I led the project end-to-end."
+  reasoning: "Candidate clearly demonstrates ownership of delivery."
