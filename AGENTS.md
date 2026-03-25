@@ -42,6 +42,17 @@ Always run tests after making changes. Do not introduce new test frameworks.
 - Write tests for all new models, controllers, and any non-trivial service objects.
 - Do not add gems without a clear justification.
 
+### Models
+
+- Extract distinct areas of behaviour into **concerns** (`app/models/concerns/`) rather than letting models grow large. Each concern should encapsulate one coherent responsibility (e.g. `Transcript::Searchable`, `Skill::Scoreable`).
+- Name concerns after the behaviour they provide, not the model they live in.
+
+### Controllers
+
+- Use **sub-controllers** (namespaced under the parent resource) for actions that operate on a nested resource or a distinct slice of behaviour, rather than adding extra actions to an existing controller.
+  - Example: skill mentions live at `Transcripts::MentionsController`, not as custom actions on `TranscriptsController`.
+- Keep controllers thin — move business logic into models, concerns, or service objects.
+
 ## Key Domain Concepts
 
 - **Transcript** — the raw text of a job interview.
