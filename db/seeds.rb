@@ -86,3 +86,18 @@ end
 ].each do |description|
   Skill.find_or_create_by!(description: description, role: role)
 end
+
+[
+  { name: "Homer Simpson",    email: "homer@springfieldpower.com" },
+  { name: "Bart Simpson",     email: "bart@springfield-elementary.edu" },
+  { name: "Ned Flanders",     email: "ned@leftorium.com" },
+  { name: "Montgomery Burns", email: "mrburns@springfieldpower.com" },
+  { name: "Marge Simpson",    email: "marge@simpsons.com" },
+  { name: "Lisa Simpson",     email: "lisa@springfield-elementary.edu" },
+  { name: "Patty Bouvier",    email: "patty@dmv.springfield.gov" },
+  { name: "Edna Krabappel",   email: "ekrabappel@springfield-elementary.edu" }
+].each do |attrs|
+  Candidate.find_or_create_by!(email: attrs[:email]) do |c|
+    c.name = attrs[:name]
+  end
+end
