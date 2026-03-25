@@ -90,6 +90,32 @@ class Transcript::AnalysableTest < ActiveSupport::TestCase
     assert_equal "positive", @transcript.mentions.first.sentiment
   end
 
+  test "sends all role skills and transcript body in the prompt" do
+    stub = stub_request(:post, GITHUB_MODELS_URL)
+      .with { |req|
+        body     = JSON.parse(req.body)
+        messages = body["messages"]
+        user_msg = messages.find { |m| m["role"] == "user" }&.fetch("content", "")
+        sys_msg  = messages.find { |m| m["role"] == "system" }&.fetch("content", "")
+
+        # System prompt mentions the analyst role
+        sys_msg.include?("interview analyst") &&
+          # User message includes every skill description for the role
+          @transcript.interview.role.skills.all? { |s| user_msg.include?(s.description) } &&
+          # User message includes the transcript body
+          user_msg.include?(@transcript.body)
+      }
+      .to_return(
+        status: 200,
+        body: JSON.generate({ choices: [{ message: { content: JSON.generate({ mentions: [] }) } }] }),
+        headers: { "Content-Type" => "application/json" }
+      )
+
+    @transcript.analyse
+
+    assert_requested stub
+  end
+
   test "returns failure on JSON parse error" do
     stub_request(:post, GITHUB_MODELS_URL).to_return(
       status: 200,
