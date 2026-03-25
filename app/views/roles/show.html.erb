@@ -17,6 +17,26 @@
     </dl>
   </div>
 
+  <div class="flex justify-between items-center mb-4 mt-8">
+    <h2 class="text-xl font-semibold text-gray-800">Interviews</h2>
+    <%= link_to "Add Interview", new_role_interview_path(@role), class: "bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 text-sm font-medium" %>
+  </div>
+
+  <% if @role.interviews.any? %>
+    <ul class="space-y-2 mb-6">
+      <% @role.interviews.each do |interview| %>
+        <li class="bg-white rounded-lg border border-gray-200 px-4 py-3 flex justify-between items-center">
+          <%= link_to "#{interview.date.strftime('%d %b %Y')} — #{interview.candidate.name}",
+              role_interview_path(@role, interview),
+              class: "text-sm text-blue-600 hover:underline" %>
+          <span class="text-xs text-gray-400"><%= interview.candidate.email %></span>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-gray-400 text-sm mb-6">No interviews yet.</p>
+  <% end %>
+
   <div class="flex justify-between items-center mb-4">
     <h2 class="text-xl font-semibold text-gray-800">Skills</h2>
     <%= link_to "Add Skill", new_role_skill_path(@role), class: "bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 text-sm font-medium" %>
