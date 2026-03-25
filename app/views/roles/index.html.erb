@@ -14,14 +14,34 @@
 
         <h3 class="text-sm font-semibold text-gray-700 mb-2">Skills</h3>
         <% if role.skills.any? %>
-          <ul class="space-y-1 mb-2">
-            <% role.skills.each do |skill| %>
-              <li class="text-sm text-gray-600 flex items-start gap-1.5">
-                <span class="mt-1 shrink-0 w-1.5 h-1.5 rounded-full inline-block" style="background-color: #ED9D85;"></span>
-                <%= skill.description %>
-              </li>
+          <div data-controller="expand">
+            <ul class="space-y-1 mb-2">
+              <% role.skills.first(4).each do |skill| %>
+                <li class="text-sm text-gray-600 flex items-start gap-1.5">
+                  <span class="mt-1 shrink-0 w-1.5 h-1.5 rounded-full inline-block" style="background-color: #ED9D85;"></span>
+                  <%= skill.description %>
+                </li>
+              <% end %>
+              <% if role.skills.size > 4 %>
+                <ul data-expand-target="extra" hidden class="space-y-1">
+                  <% role.skills.drop(4).each do |skill| %>
+                    <li class="text-sm text-gray-600 flex items-start gap-1.5">
+                      <span class="mt-1 shrink-0 w-1.5 h-1.5 rounded-full inline-block" style="background-color: #ED9D85;"></span>
+                      <%= skill.description %>
+                    </li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </ul>
+            <% if role.skills.size > 4 %>
+              <button data-expand-target="button"
+                      data-action="expand#show"
+                      class="text-xs font-medium mb-2 hover:opacity-75"
+                      style="color: #455C51;">
+                + <%= role.skills.size - 4 %> more skills
+              </button>
             <% end %>
-          </ul>
+          </div>
         <% else %>
           <p class="text-sm text-gray-400 mb-2">No skills defined yet.</p>
         <% end %>
