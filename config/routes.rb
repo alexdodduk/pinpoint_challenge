@@ -9,4 +9,8 @@ Rails.application.routes.draw do
   end
 
   resources :candidates
+
+  resources :transcripts, only: [] do
+    resource :analysis, only: [:create], module: :transcripts
+  end
 end
