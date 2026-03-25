@@ -1,7 +1,7 @@
 <div class="w-full">
   <div class="flex justify-between items-center mb-6">
     <h1 class="text-3xl font-bold text-gray-900">Roles</h1>
-    <%= link_to "New Role", new_role_path, class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium" %>
+    <%= link_to "New Role", new_role_path, class: "text-white px-4 py-2 rounded-lg hover:opacity-90 font-medium", style: "background-color: #455C51;" %>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -19,7 +19,7 @@
               <li>
                 <%= link_to "#{interview.date.strftime('%d %b %Y')} — #{interview.candidate.name}",
                     role_interview_path(role, interview),
-                    class: "text-sm text-blue-600 hover:underline" %>
+                    class: "text-sm hover:underline", style: "color: #455C51;" %>
               </li>
             <% end %>
           </ul>
@@ -28,7 +28,7 @@
         <% end %>
 
         <div class="flex justify-between items-center border-t border-gray-100 pt-4">
-          <%= link_to "Add Interview", new_role_interview_path(role), class: "text-sm bg-blue-600 text-white px-3 py-1.5 rounded-lg hover:bg-blue-700 font-medium" %>
+        <%= link_to "Add Interview", new_role_interview_path(role), class: "text-sm text-white px-3 py-1.5 rounded-lg hover:opacity-90 font-medium", style: "background-color: #455C51;" %>
           <div class="flex gap-3">
             <%= link_to "Edit", edit_role_path(role), class: "text-sm text-gray-600 hover:text-gray-900" %>
             <%= link_to "Delete", role_path(role), data: { turbo_method: :delete, turbo_confirm: "Delete this role?" }, class: "text-sm text-red-500 hover:text-red-700" %>

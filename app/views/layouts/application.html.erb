@@ -23,13 +23,13 @@
   </head>
 
   <body>
-    <nav class="fixed top-0 inset-x-0 z-10 bg-white border-b border-gray-200 shadow-sm">
+    <nav class="fixed top-0 inset-x-0 z-10 shadow-sm" style="background-color: #455C51;">
       <div class="container mx-auto px-5 flex items-center gap-1 h-14">
-        <span class="font-bold text-gray-900 mr-6 text-lg tracking-tight">Pinpoint</span>
+        <span class="font-bold text-white mr-6 text-lg tracking-tight">Pinpoint</span>
         <%= link_to "Roles", roles_path,
-              class: "px-4 py-1.5 rounded-lg text-sm font-medium transition-colors #{controller_name == 'roles' ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-100'}" %>
+              class: "px-4 py-1.5 rounded-lg text-sm font-medium transition-colors #{controller_name == 'roles' ? 'text-white underline underline-offset-4' : 'text-white opacity-75 hover:opacity-100'}" %>
         <%= link_to "Candidates", candidates_path,
-              class: "px-4 py-1.5 rounded-lg text-sm font-medium transition-colors #{controller_name == 'candidates' ? 'bg-blue-600 text-white' : 'text-gray-600 hover:bg-gray-100'}" %>
+              class: "px-4 py-1.5 rounded-lg text-sm font-medium transition-colors #{controller_name == 'candidates' ? 'text-white underline underline-offset-4' : 'text-white opacity-75 hover:opacity-100'}" %>
       </div>
     </nav>
 

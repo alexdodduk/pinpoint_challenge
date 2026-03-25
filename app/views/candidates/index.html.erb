@@ -1,7 +1,7 @@
 <div class="w-full">
   <div class="flex justify-between items-center mb-6">
     <h1 class="text-3xl font-bold text-gray-900">Candidates</h1>
-    <%= link_to "New Candidate", new_candidate_path, class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium" %>
+    <%= link_to "New Candidate", new_candidate_path, class: "text-white px-4 py-2 rounded-lg hover:opacity-90 font-medium", style: "background-color: #455C51;" %>
   </div>
 
   <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden">
@@ -20,7 +20,7 @@
             <td class="px-5 py-3 text-gray-600"><%= candidate.email %></td>
             <td class="px-5 py-3 text-right">
               <div class="flex gap-3 justify-end">
-                <%= link_to "Show", candidate_path(candidate), class: "text-blue-600 hover:underline" %>
+                <%= link_to "Show", candidate_path(candidate), class: "hover:underline", style: "color: #455C51;" %>
                 <%= link_to "Edit", edit_candidate_path(candidate), class: "text-gray-600 hover:text-gray-900" %>
                 <%= link_to "Delete", candidate_path(candidate), data: { turbo_method: :delete, turbo_confirm: "Delete this candidate?" }, class: "text-red-500 hover:text-red-700" %>
               </div>

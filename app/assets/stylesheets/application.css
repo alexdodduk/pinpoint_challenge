@@ -8,3 +8,11 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+@import url("https://pinpoint-ce-fonts.s3-eu-west-1.amazonaws.com/pinpoint/pinpoint.css");
+
+body {
+  font-family: 'GT Walsheim Pro', 'GTWalsheimPro', 'Helvetica Neue', Helvetica, sans-serif;
+  background-color: #F7F3E7;
+  color: #1F2729;
+}

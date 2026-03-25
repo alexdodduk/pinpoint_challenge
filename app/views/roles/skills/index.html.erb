@@ -1,7 +1,7 @@
 <div class="w-full max-w-2xl">
   <div class="flex justify-between items-center mb-6">
     <h2 class="text-2xl font-bold text-gray-900">Skills for <%= @role.name %></h2>
-    <%= link_to "Add Skill", new_role_skill_path(@role), class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium text-sm" %>
+    <%= link_to "Add Skill", new_role_skill_path(@role), class: "text-white px-4 py-2 rounded-lg hover:opacity-90 font-medium text-sm", style: "background-color: #455C51;" %>
   </div>
 
   <% if @skills.any? %>

@@ -1,7 +1,7 @@
 <div class="w-full max-w-2xl">
   <div class="flex justify-between items-center mb-6">
     <h2 class="text-2xl font-bold text-gray-900">Interviews for <%= @role.name %></h2>
-    <%= link_to "New Interview", new_role_interview_path(@role), class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium text-sm" %>
+    <%= link_to "New Interview", new_role_interview_path(@role), class: "text-white px-4 py-2 rounded-lg hover:opacity-90 font-medium text-sm", style: "background-color: #455C51;" %>
   </div>
 
   <% if @interviews.any? %>
@@ -12,7 +12,7 @@
             <p class="font-medium text-gray-900"><%= interview.date.strftime("%d %B %Y") %></p>
             <p class="text-sm text-gray-500"><%= interview.candidate.name %></p>
           </div>
-          <%= link_to "View", role_interview_path(@role, interview), class: "text-blue-600 hover:underline text-sm" %>
+          <%= link_to "View", role_interview_path(@role, interview), class: "hover:underline text-sm", style: "color: #455C51;" %>
         </li>
       <% end %>
     </ul>
