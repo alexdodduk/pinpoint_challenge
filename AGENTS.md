@@ -33,6 +33,8 @@ bin/rails test
 
 Always run tests after making changes. Do not introduce new test frameworks.
 
+**Always ensure the full test suite passes (`bin/rails test`) before making a commit. Do not commit code that leaves tests failing.**
+
 ## Using Rails Generators
 
 Always use Rails generators to create models, migrations, controllers, and tests — never create these files manually. This ensures correct file placement, naming conventions, and that companion files (tests, fixtures) are created automatically.
