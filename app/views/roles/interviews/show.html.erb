@@ -25,10 +25,46 @@
   </div>
 
   <% if @interview.transcript %>
-    <div class="bg-white rounded-xl shadow border border-gray-200 p-6">
-      <h2 class="text-lg font-semibold text-gray-800 mb-3">Transcript</h2>
-      <p class="text-gray-700 whitespace-pre-wrap text-sm"><%= @interview.transcript.body %></p>
+    <% transcript = @interview.transcript %>
+
+    <div class="bg-white rounded-xl shadow border border-gray-200 p-6 mb-6">
+      <div class="flex justify-between items-center mb-3">
+        <h2 class="text-lg font-semibold text-gray-800">Transcript</h2>
+        <% if @role.skills.any? %>
+          <%= button_to "Analyse Transcript",
+                transcript_analysis_path(transcript),
+                method: :post,
+                class: "text-sm text-white px-4 py-2 rounded-lg hover:opacity-90 font-medium",
+                style: "background-color: #455C51;" %>
+        <% end %>
+      </div>
+      <p class="text-gray-700 whitespace-pre-wrap text-sm"><%= transcript.body %></p>
     </div>
+
+    <% if transcript.mentions.any? %>
+      <div class="mb-6">
+        <h2 class="text-lg font-semibold text-gray-800 mb-4">Skill Analysis</h2>
+        <div class="space-y-4">
+          <% transcript.mentions.includes(:skill).each do |mention| %>
+            <div class="bg-white rounded-xl shadow border border-gray-200 p-5">
+              <div class="flex items-start justify-between gap-4 mb-3">
+                <p class="text-sm font-medium text-gray-900 flex-1"><%= mention.skill.description %></p>
+                <% if mention.sentiment == "positive" %>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0" style="background-color: #EBF3ED; color: #455C51;">Positive</span>
+                <% else %>
+                  <span class="text-xs font-semibold px-2.5 py-1 rounded-full flex-shrink-0 bg-red-100 text-red-700">Negative</span>
+                <% end %>
+              </div>
+              <blockquote class="border-l-4 pl-4 italic text-sm text-gray-600 mb-2" style="border-color: #85A495;">
+                "<%= mention.excerpt %>"
+              </blockquote>
+              <p class="text-xs text-gray-500"><%= mention.reasoning %></p>
+            </div>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
   <% end %>
 
   <div class="mt-6">
