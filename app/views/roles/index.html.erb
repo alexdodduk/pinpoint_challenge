@@ -12,22 +12,38 @@
           <p class="text-sm text-gray-500 mt-1"><%= role.location %> &middot; <%= role.department %></p>
         </div>
 
-        <% if role.interviews.any? %>
-          <h3 class="text-sm font-semibold text-gray-700 mb-2">Interviews</h3>
-          <ul class="space-y-1 mb-3">
-            <% role.interviews.each do |interview| %>
-              <li>
-                <%= link_to "#{interview.date.strftime('%d %b %Y')} — #{interview.candidate.name}",
-                    role_interview_path(role, interview),
-                    class: "text-sm underline hover:opacity-75", style: "color: #455C51;" %>
+        <h3 class="text-sm font-semibold text-gray-700 mb-2">Skills</h3>
+        <% if role.skills.any? %>
+          <ul class="space-y-1 mb-2">
+            <% role.skills.each do |skill| %>
+              <li class="text-sm text-gray-600 flex items-start gap-1.5">
+                <span class="mt-1 shrink-0 w-1.5 h-1.5 rounded-full inline-block" style="background-color: #ED9D85;"></span>
+                <%= skill.description %>
               </li>
             <% end %>
           </ul>
         <% else %>
-          <p class="text-sm text-gray-400 mb-3">No interviews yet.</p>
+          <p class="text-sm text-gray-400 mb-2">No skills defined yet.</p>
         <% end %>
+        <%= link_to "Add Skill", new_role_skill_path(role), class: "text-sm text-white px-3 py-1.5 rounded-lg hover:opacity-90 font-medium inline-block mb-4", style: "background-color: #ED9D85;" %>
 
-        <%= link_to "Add Interview", new_role_interview_path(role), class: "text-sm text-white px-3 py-1.5 rounded-lg hover:opacity-90 font-medium inline-block", style: "background-color: #455C51;" %>
+        <div class="border-t border-gray-100 pt-4 mt-2">
+          <h3 class="text-sm font-semibold text-gray-700 mb-2">Interviews</h3>
+          <% if role.interviews.any? %>
+            <ul class="space-y-1 mb-3">
+              <% role.interviews.each do |interview| %>
+                <li>
+                  <%= link_to "#{interview.date.strftime('%d %b %Y')} — #{interview.candidate.name}",
+                      role_interview_path(role, interview),
+                      class: "text-sm underline hover:opacity-75", style: "color: #455C51;" %>
+                </li>
+              <% end %>
+            </ul>
+          <% else %>
+            <p class="text-sm text-gray-400 mb-3">No interviews yet.</p>
+          <% end %>
+          <%= link_to "Add Interview", new_role_interview_path(role), class: "text-sm text-white px-3 py-1.5 rounded-lg hover:opacity-90 font-medium inline-block", style: "background-color: #455C51;" %>
+        </div>
 
         <div class="flex justify-end gap-3 border-t border-gray-100 pt-4 mt-4">
           <%= link_to "Edit", edit_role_path(role), class: "text-sm text-gray-600 hover:text-gray-900" %>
