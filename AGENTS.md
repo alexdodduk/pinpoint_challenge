@@ -66,8 +66,11 @@ Never edit the schema directly — always go through migrations.
 
 ### Models
 
-- Extract distinct areas of behaviour into **concerns** (`app/models/concerns/`) rather than letting models grow large. Each concern should encapsulate one coherent responsibility (e.g. `Transcript::Searchable`, `Skill::Scoreable`).
+- Extract distinct areas of behaviour into **concerns** (`app/models/concerns/`) rather than letting models grow large. Each concern should encapsulate one coherent responsibility (e.g. `Transcript::Analysable`, `Skill::Scoreable`).
 - Name concerns after the behaviour they provide, not the model they live in.
+- **Prefer rich domain models over service objects.** Follow the "Vanilla Rails is Plenty" principle: controllers call methods on models directly. Do not create service objects, interactors, or command objects for controller actions. Instead, move logic into the model (via a concern if needed) and expose an intention-revealing method (e.g. `transcript.analyse!`, `card.close!`).
+  - ✅ `@transcript.analyse!` — rich model method
+  - ❌ `TranscriptAnalysisService.new(@transcript).call` — unnecessary service layer
 
 ### Controllers
 
