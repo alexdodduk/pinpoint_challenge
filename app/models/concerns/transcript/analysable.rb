@@ -36,16 +36,16 @@ module Transcript::Analysable
     end
 
     { success: true, count: items.size }
-  rescue JSON::ParserError => e
+  rescue ::JSON::ParserError => e
     { success: false, error: "Could not parse LLM response: #{e.message}" }
-  rescue OpenAI::Error, Faraday::Error => e
+  rescue ::OpenAI::Error, ::Faraday::Error => e
     { success: false, error: "API error: #{e.message}" }
   end
 
   private
 
   def openai_client
-    OpenAI::Client.new
+    ::OpenAI::Client.new
   end
 
   def system_prompt
