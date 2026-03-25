@@ -28,6 +28,33 @@ end
   Skill.find_or_create_by!(description: description, role: role)
 end
 
+role = Role.find_or_create_by!(name: "Senior Product Manager") do |r|
+  r.location   = "Remote"
+  r.department = "Product"
+end
+
+[
+  "Own end-to-end delivery for Marketplace features: discovery, spec, build, ship, and iterate (creating clear specs and acceptance criteria that engineering can move on confidently)",
+  "Analyse existing Marketplace features and find opportunities to improve adoption and revenue",
+  "Use commercial modelling as the primary evidence in roadmap prioritisation (not gut feel, not a feature wish list)",
+  "Build pricing and packaging proposals for new and existing upsell features: understand costs (including LLM call costs and third-party licensing), model revenue potential, and present a credible plan",
+  "Evaluate build vs. buy decisions with vendors and partners, scope what we'd need to build ourselves, assess third-party costs, and make a defensible recommendation",
+  "Work directly with the CFO to build and evolve the upsell line of Pinpoint's financial model",
+  "Own the financial performance of the Marketplace vertical and understand the model behind it, not just report what happened",
+  "Conduct customer interviews, validate hypotheses, and synthesise insights into clear product decisions",
+  "Present roadmap and commercial decisions to senior leadership",
+  "Drive cross-functional alignment across Engineering, Design, CS, and Sales",
+  "Direct PM experience in B2B SaaS, owning features end-to-end from discovery through to post-launch iteration",
+  "Proven experience building pricing and packaging models for SaaS features: understanding cost inputs (licensing, API calls, infrastructure), revenue potential, and how to structure what you charge",
+  "Experience evaluating and negotiating build vs. buy decisions with external vendors or partners",
+  "Understanding of upsell and NRR mechanics in B2B SaaS. You know why a number is what it is, not just what the number is",
+  "Has launched and grown an upsell or credit-based feature and can walk through both the commercial model and the outcome",
+  "Ability to defend roadmap decisions under pressure: structured, evidence-led, able to hold your own in senior leadership discussions",
+  "Experience working at a startup or scale-up, ideally sub-500 employees. If your entire career has been at large enterprise companies, this is likely a stretch"
+].each do |description|
+  Skill.find_or_create_by!(description: description, role: role)
+end
+
 role = Role.find_or_create_by!(name: "Customer Success Manager") do |r|
   r.location   = "United States"
   r.department = "Customer Success"
