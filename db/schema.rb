@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.0].define(version: 2026_03_25_150754) do
+ActiveRecord::Schema[8.0].define(version: 2026_03_25_171554) do
   create_table "candidates", force: :cascade do |t|
     t.string "name"
     t.string "email"
@@ -26,6 +26,18 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_25_150754) do
     t.datetime "updated_at", null: false
     t.index ["candidate_id"], name: "index_interviews_on_candidate_id"
     t.index ["role_id"], name: "index_interviews_on_role_id"
+  end
+
+  create_table "mentions", force: :cascade do |t|
+    t.integer "skill_id", null: false
+    t.integer "transcript_id", null: false
+    t.string "sentiment"
+    t.text "excerpt"
+    t.text "reasoning"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["skill_id"], name: "index_mentions_on_skill_id"
+    t.index ["transcript_id"], name: "index_mentions_on_transcript_id"
   end
 
   create_table "roles", force: :cascade do |t|
@@ -54,6 +66,8 @@ ActiveRecord::Schema[8.0].define(version: 2026_03_25_150754) do
 
   add_foreign_key "interviews", "candidates"
   add_foreign_key "interviews", "roles"
+  add_foreign_key "mentions", "skills"
+  add_foreign_key "mentions", "transcripts"
   add_foreign_key "skills", "roles"
   add_foreign_key "transcripts", "interviews"
 end
