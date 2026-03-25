@@ -3,7 +3,7 @@ module Transcripts
     before_action :set_transcript
 
     def create
-      result = TranscriptAnalysisService.new(@transcript).call
+      result = @transcript.analyse
 
       if result[:success]
         redirect_to role_interview_path(@transcript.interview.role, @transcript.interview),

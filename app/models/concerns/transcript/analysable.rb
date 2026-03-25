@@ -1,47 +1,51 @@
-class TranscriptAnalysisService
+module Transcript::Analysable
+  extend ActiveSupport::Concern
+
   MODEL = "gpt-4o"
+  GITHUB_MODELS_URL = "https://models.inference.ai.azure.com/chat/completions"
 
-  def initialize(transcript)
-    @transcript = transcript
-    @role       = transcript.interview.role
-    @skills     = @role.skills.to_a
-  end
+  def analyse
+    skills = interview.role.skills.to_a
 
-  def call
-    return failure("No skills defined for this role.") if @skills.empty?
-    return failure("Transcript body is blank.")        if @transcript.body.blank?
+    if skills.empty?
+      return { success: false, error: "No skills defined for this role." }
+    end
 
-    response = client.chat(
+    if body.blank?
+      return { success: false, error: "Transcript body is blank." }
+    end
+
+    response = openai_client.chat(
       parameters: {
         model: MODEL,
         response_format: { type: "json_object" },
         messages: [
           { role: "system", content: system_prompt },
-          { role: "user",   content: user_message }
+          { role: "user",   content: user_message(skills) }
         ]
       }
     )
 
-    raw = response.dig("choices", 0, "message", "content")
+    raw    = response.dig("choices", 0, "message", "content")
     parsed = JSON.parse(raw)
-    items = parsed.is_a?(Array) ? parsed : parsed.values.first
+    items  = parsed.is_a?(Array) ? parsed : parsed.values.first
 
     ActiveRecord::Base.transaction do
-      @transcript.mentions.destroy_all
-      items.each { |item| create_mention(item) }
+      mentions.destroy_all
+      items.each { |item| build_mention(item, skills) }
     end
 
     { success: true, count: items.size }
   rescue JSON::ParserError => e
-    failure("Could not parse LLM response: #{e.message}")
+    { success: false, error: "Could not parse LLM response: #{e.message}" }
   rescue OpenAI::Error, Faraday::Error => e
-    failure("API error: #{e.message}")
+    { success: false, error: "API error: #{e.message}" }
   end
 
   private
 
-  def client
-    @client ||= OpenAI::Client.new
+  def openai_client
+    OpenAI::Client.new
   end
 
   def system_prompt
@@ -58,32 +62,28 @@ class TranscriptAnalysisService
     PROMPT
   end
 
-  def user_message
-    skill_list = @skills.map { |s| "- #{s.description}" }.join("\n")
+  def user_message(skills)
+    skill_list = skills.map { |s| "- #{s.description}" }.join("\n")
 
     <<~MSG
       Skills:
       #{skill_list}
 
       Transcript:
-      #{@transcript.body}
+      #{body}
     MSG
   end
 
-  def create_mention(item)
-    skill = @skills.find { |s| s.description == item["skill"] }
+  def build_mention(item, skills)
+    skill = skills.find { |s| s.description == item["skill"] }
     return unless skill
     return unless %w[positive negative].include?(item["sentiment"])
 
-    @transcript.mentions.create!(
+    mentions.create!(
       skill:     skill,
       sentiment: item["sentiment"],
       excerpt:   item["excerpt"].to_s.strip,
       reasoning: item["reasoning"].to_s.strip
     )
-  end
-
-  def failure(message)
-    { success: false, error: message }
   end
 end

@@ -1,6 +1,6 @@
 require "test_helper"
 
-class TranscriptAnalysisServiceTest < ActiveSupport::TestCase
+class Transcript::AnalysableTest < ActiveSupport::TestCase
   GITHUB_MODELS_URL = "https://models.inference.ai.azure.com/chat/completions"
 
   setup do
@@ -9,18 +9,18 @@ class TranscriptAnalysisServiceTest < ActiveSupport::TestCase
   end
 
   test "returns failure when role has no skills" do
-    role = Role.create!(name: "Empty Role", location: "Remote", department: "Test")
-    interview = Interview.create!(date: Date.today, role: role, candidate: candidates(:alice))
+    role       = Role.create!(name: "Empty Role", location: "Remote", department: "Test")
+    interview  = Interview.create!(date: Date.today, role: role, candidate: candidates(:alice))
     transcript = Transcript.create!(body: "Some text", interview: interview)
 
-    result = TranscriptAnalysisService.new(transcript).call
+    result = transcript.analyse
     assert_equal false, result[:success]
     assert_match "No skills defined", result[:error]
   end
 
   test "returns failure when transcript body is blank" do
     @transcript.update_column(:body, "")
-    result = TranscriptAnalysisService.new(@transcript).call
+    result = @transcript.analyse
     assert_equal false, result[:success]
     assert_match "blank", result[:error]
   end
@@ -47,7 +47,7 @@ class TranscriptAnalysisServiceTest < ActiveSupport::TestCase
       headers: { "Content-Type" => "application/json" }
     )
 
-    result = TranscriptAnalysisService.new(@transcript).call
+    result = @transcript.analyse
 
     assert result[:success]
     assert_equal 1, result[:count]
@@ -84,7 +84,7 @@ class TranscriptAnalysisServiceTest < ActiveSupport::TestCase
       headers: { "Content-Type" => "application/json" }
     )
 
-    result = TranscriptAnalysisService.new(@transcript).call
+    result = @transcript.analyse
     assert result[:success]
     assert_equal 1, @transcript.mentions.reload.count
     assert_equal "positive", @transcript.mentions.first.sentiment
@@ -97,7 +97,7 @@ class TranscriptAnalysisServiceTest < ActiveSupport::TestCase
       headers: { "Content-Type" => "application/json" }
     )
 
-    result = TranscriptAnalysisService.new(@transcript).call
+    result = @transcript.analyse
     assert_equal false, result[:success]
     assert_match "Could not parse", result[:error]
   end
@@ -105,7 +105,7 @@ class TranscriptAnalysisServiceTest < ActiveSupport::TestCase
   test "returns failure on API error" do
     stub_request(:post, GITHUB_MODELS_URL).to_return(status: 401, body: "Unauthorized")
 
-    result = TranscriptAnalysisService.new(@transcript).call
+    result = @transcript.analyse
     assert_equal false, result[:success]
     assert_match "API error", result[:error]
   end

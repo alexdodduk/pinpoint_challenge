@@ -1,4 +1,6 @@
 class Transcript < ApplicationRecord
+  include Transcript::Analysable
+
   belongs_to :interview
   has_many :mentions, dependent: :destroy
 

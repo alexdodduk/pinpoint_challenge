@@ -58,6 +58,7 @@ Never edit the schema directly — always go through migrations.
 ## Conventions
 
 - Follow standard Rails MVC conventions.
+- Read and follow **`STYLE.md`** for detailed coding style: conditionals, method ordering, invocation order, visibility modifiers, bang methods, and more.
 - Use Tailwind utility classes for styling; avoid writing custom CSS unless necessary.
 - Prefer Turbo Frames / Turbo Streams for interactivity over custom JavaScript.
 - Keep commits small and atomic — one logical change per commit.
@@ -68,9 +69,10 @@ Never edit the schema directly — always go through migrations.
 
 - Extract distinct areas of behaviour into **concerns** (`app/models/concerns/`) rather than letting models grow large. Each concern should encapsulate one coherent responsibility (e.g. `Transcript::Analysable`, `Skill::Scoreable`).
 - Name concerns after the behaviour they provide, not the model they live in.
-- **Prefer rich domain models over service objects.** Follow the "Vanilla Rails is Plenty" principle: controllers call methods on models directly. Do not create service objects, interactors, or command objects for controller actions. Instead, move logic into the model (via a concern if needed) and expose an intention-revealing method (e.g. `transcript.analyse!`, `card.close!`).
-  - ✅ `@transcript.analyse!` — rich model method
+- **Prefer rich domain models over service objects.** Follow the "Vanilla Rails is Plenty" principle: controllers call methods on models directly. Do not create service objects, interactors, or command objects for controller actions. Instead, move logic into the model (via a concern if needed) and expose an intention-revealing method (e.g. `transcript.analyse`, `card.close`).
+  - ✅ `@transcript.analyse` — rich model method
   - ❌ `TranscriptAnalysisService.new(@transcript).call` — unnecessary service layer
+- **Bang methods (`!`) only when a non-bang counterpart exists.** Do not use `!` to flag destructive or important actions — use it only to mark the raising variant of a method that also exists without `!` (following Ruby/Rails convention). See `STYLE.md` for full details.
 
 ### Controllers
 
