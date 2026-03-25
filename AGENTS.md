@@ -33,6 +33,26 @@ bin/rails test
 
 Always run tests after making changes. Do not introduce new test frameworks.
 
+## Using Rails Generators
+
+Always use Rails generators to create models, migrations, controllers, and tests — never create these files manually. This ensures correct file placement, naming conventions, and that companion files (tests, fixtures) are created automatically.
+
+```bash
+# Model + migration
+bin/rails generate model Skill description:text role:references
+
+# Migration only
+bin/rails generate migration AddStatusToInterviews status:string
+
+# Controller (use namespaced path for sub-controllers)
+bin/rails generate controller Roles::Skills index new create edit update destroy show
+
+# Run migrations after generating them
+bin/rails db:migrate
+```
+
+Never edit the schema directly — always go through migrations.
+
 ## Conventions
 
 - Follow standard Rails MVC conventions.
