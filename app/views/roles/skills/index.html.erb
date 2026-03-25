@@ -1,0 +1,26 @@
+<div class="w-full max-w-2xl">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-2xl font-bold text-gray-900">Skills for <%= @role.name %></h2>
+    <%= link_to "Add Skill", new_role_skill_path(@role), class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium text-sm" %>
+  </div>
+
+  <% if @skills.any? %>
+    <ul class="space-y-3">
+      <% @skills.each do |skill| %>
+        <li class="bg-white rounded-xl border border-gray-200 px-5 py-4 flex justify-between items-start">
+          <p class="text-gray-800 text-sm"><%= skill.description %></p>
+          <div class="flex gap-3 ml-4 shrink-0">
+            <%= link_to "Edit", edit_role_skill_path(@role, skill), class: "text-sm text-gray-600 hover:text-gray-900" %>
+            <%= link_to "Delete", role_skill_path(@role, skill), data: { turbo_method: :delete, turbo_confirm: "Delete this skill?" }, class: "text-sm text-red-500 hover:text-red-700" %>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-gray-400 text-sm">No skills yet.</p>
+  <% end %>
+
+  <div class="mt-6">
+    <%= link_to "← Back to Role", role_path(@role), class: "text-sm text-gray-500 hover:text-gray-700" %>
+  </div>
+</div>

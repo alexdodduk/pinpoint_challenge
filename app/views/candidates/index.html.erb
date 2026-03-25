@@ -1,0 +1,33 @@
+<div class="w-full">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Candidates</h1>
+    <%= link_to "New Candidate", new_candidate_path, class: "bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium" %>
+  </div>
+
+  <div class="bg-white rounded-xl shadow border border-gray-200 overflow-hidden">
+    <table class="w-full text-sm">
+      <thead class="bg-gray-50 border-b border-gray-200">
+        <tr>
+          <th class="text-left px-5 py-3 font-semibold text-gray-700">Name</th>
+          <th class="text-left px-5 py-3 font-semibold text-gray-700">Email</th>
+          <th class="px-5 py-3"></th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-gray-100">
+        <% @candidates.each do |candidate| %>
+          <tr class="hover:bg-gray-50">
+            <td class="px-5 py-3 text-gray-900 font-medium"><%= candidate.name %></td>
+            <td class="px-5 py-3 text-gray-600"><%= candidate.email %></td>
+            <td class="px-5 py-3 text-right">
+              <div class="flex gap-3 justify-end">
+                <%= link_to "Show", candidate_path(candidate), class: "text-blue-600 hover:underline" %>
+                <%= link_to "Edit", edit_candidate_path(candidate), class: "text-gray-600 hover:text-gray-900" %>
+                <%= link_to "Delete", candidate_path(candidate), data: { turbo_method: :delete, turbo_confirm: "Delete this candidate?" }, class: "text-red-500 hover:text-red-700" %>
+              </div>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

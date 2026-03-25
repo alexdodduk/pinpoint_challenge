@@ -1,0 +1,37 @@
+<div class="w-full max-w-2xl">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold text-gray-900">Interview</h1>
+    <%= link_to "Edit", edit_role_interview_path(@role, @interview), class: "bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 font-medium text-sm" %>
+  </div>
+
+  <div class="bg-white rounded-xl shadow border border-gray-200 p-6 mb-6">
+    <dl class="space-y-4">
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Date</dt>
+        <dd class="text-gray-900"><%= @interview.date.strftime("%d %B %Y") %></dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Candidate</dt>
+        <dd class="text-gray-900">
+          <%= @interview.candidate.name %>
+          <span class="text-gray-500 text-sm ml-2"><%= @interview.candidate.email %></span>
+        </dd>
+      </div>
+      <div>
+        <dt class="text-sm font-medium text-gray-500">Role</dt>
+        <dd class="text-gray-900"><%= @role.name %></dd>
+      </div>
+    </dl>
+  </div>
+
+  <% if @interview.transcript %>
+    <div class="bg-white rounded-xl shadow border border-gray-200 p-6">
+      <h2 class="text-lg font-semibold text-gray-800 mb-3">Transcript</h2>
+      <p class="text-gray-700 whitespace-pre-wrap text-sm"><%= @interview.transcript.body %></p>
+    </div>
+  <% end %>
+
+  <div class="mt-6">
+    <%= link_to "← Back to Role", role_path(@role), class: "text-sm text-gray-500 hover:text-gray-700" %>
+  </div>
+</div>
